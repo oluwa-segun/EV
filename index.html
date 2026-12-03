@@ -1183,8 +1183,7 @@ function vDone(c) {
       <div class="rh"><span>EVPay · Charger 03 · ${c.id}</span><span>${stamp}</span></div>
       <div class="r"><span>Battery</span><b>${c.socStart}% → ${Math.floor(c.soc)}%</b></div>
       <div class="r"><span>Energy</span><b>${c.energy.toFixed(1)} kWh × ${naira(PRICE)}</b></div>
-      <div class="r"><span>Paid</span><b>${naira(c.paid)}</b></div>
-      <div class="r"><span>Used</span><b>${naira(c.used)}</b></div>
+      <div class="r"><span>Remaining</span><b>${naira(Math.max(0, c.paid - c.used))}</b></div>
       ${held ? `<div class="r tot save"><span>Saved on code ${c.code}</span><b>${naira(c.balance)}</b></div>` : `<div class="r tot"><span>Total</span><b>${naira(c.used)}</b></div>`}
       <div class="rf"><div class="qr">${qrSvg('https://evpay.example/r/' + c.id + c.code)}</div><span><b>${held ? 'Keep your code' : 'Your receipt'}</b>${held ? 'Scan to save this receipt and code ' + c.code + ' on your phone.' : 'Scan to keep a copy on your phone.'}</span><span class="pz">Payment by <img src="img/payaza.svg" alt="Payaza"></span></div>
     </div>
