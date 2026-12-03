@@ -1187,7 +1187,7 @@ function vDone(c) {
     </div>
     ${fault ? '<div class="help" style="margin:0 0 18px">Need help? Call 0905 324 2414 and quote code ' + c.code + '</div>' : ''}
     <div class="grow"></div>
-    <button class="btn primary" data-act="home">Done</button>`;
+    ${held && !fault ? `<div class="row2"><button class="btn secondary" data-act="home"><span>Done</span></button><button class="btn primary" data-act="resumehere" data-id="${c.id}">${I.bolt}<span>Resume charging</span></button></div>` : '<button class="btn primary" data-act="home">Done</button>'}`;
 }
 
 function view() {
@@ -1392,6 +1392,7 @@ $('#kiosk').addEventListener('click', e => {
   else if (act === 'sheetclose') closeSheet();
   else if (act === 'cardstop') { closeSheet(); finish(id, 'stopped'); }
   else if (act === 'resume') openResume(id);
+  else if (act === 'resumehere') { const c = conns[id], h = holds[c.code]; if (c.state !== 'done' || !h) return; c.state = 'plugged'; resume(id, h); }
   else if (act === 'cardresume') { const h = Object.values(holds).find(x => x.method === 'card'); closeSheet(); if (h) resume(id, h); }
 });
 $('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') closeSheet(); });
