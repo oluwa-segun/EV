@@ -1187,7 +1187,7 @@ function vDone(c) {
     </div>
     ${fault ? '<div class="help" style="margin:0 0 18px">Need help? Call 0905 324 2414 and quote code ' + c.code + '</div>' : ''}
     <div class="grow"></div>
-    ${held && !fault ? `<div class="row2"><button class="btn secondary" data-act="home"><span>Done</span></button><button class="btn primary" data-act="resumehere" data-id="${c.id}">${I.bolt}<span>Resume charging</span></button></div>` : '<button class="btn primary" data-act="home">Done</button>'}`;
+    ${held && !fault ? `<div class="row2"><button class="btn secondary" data-act="home"><span>Continue later</span></button><button class="btn primary" data-act="resumehere" data-id="${c.id}">${I.bolt}<span>Resume</span></button></div>` : '<button class="btn primary" data-act="home">Done</button>'}`;
 }
 
 function view() {
