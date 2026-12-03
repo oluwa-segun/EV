@@ -727,6 +727,20 @@ body[data-view$="transfer"] #console .row2{margin-top:26px}
 .tr2 .trm{grid-column:1 / -1;margin-top:30px;padding-top:30px;border-top:2px solid var(--line)}
 .tr2 .trm .meter{max-width:none;margin:0}
 .tr2 .bkf{grid-column:1 / -1;margin-top:22px;font-size:21px;color:var(--muted)}
+/* language selector in the header */
+.lang{position:relative;margin-left:6px}
+.lbtn{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 18px 0 16px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line-2);font:500 22px/1 var(--f-ui);color:var(--ink);letter-spacing:.04em;transition:transform .12s var(--ease-out),background-color .15s}
+.lbtn:active{transform:scale(.96);background:var(--sunk)}
+.lbtn svg{width:26px;height:26px}
+.lbtn .lchev{width:20px;height:20px;color:var(--muted);transition:transform .2s var(--ease-out)}
+.lbtn[aria-expanded=true] .lchev{transform:rotate(180deg)}
+.lmenu{position:absolute;right:0;top:72px;z-index:30;min-width:280px;padding:10px;border-radius:28px;background:#fff;box-shadow:0 0 0 2px var(--line),0 24px 50px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:4px;transform-origin:top right}
+.lmenu[hidden]{display:none}
+.lmenu button{display:flex;align-items:center;gap:18px;height:72px;padding:0 20px;border-radius:20px;font:400 26px/1 var(--f-ui);color:var(--ink);text-align:left}
+.lmenu button b{width:58px;font:500 20px/1 var(--f-ui);letter-spacing:.06em;color:var(--muted)}
+.lmenu button:active{background:var(--sunk)}
+.lmenu button[aria-checked=true]{background:var(--lime)}
+.lmenu button[aria-checked=true] b{color:var(--ink)}
 /* demo panel */
 #demo{width:300px;flex:none;max-height:calc(100% - 24px);overflow:auto;font-size:14px;color:#3d4231;background:#F7F8F2;border:1px solid #CDD1C2;border-radius:18px;padding:18px}
 #demo h3{margin:0 0 4px;font-size:15px;color:#141809}
@@ -788,7 +802,7 @@ body[data-view$="transfer"] #console .row2{margin-top:26px}
     </section>
     <header class="top">
       <div class="brand"><svg class="logo" viewBox="1368 1619 2300 538" fill="#181D00" role="img" aria-label="EVPay"><path d="M 1782.304688 1625.292969 L 1942.601562 2035.335938 C 1953.226562 2064.558594 1978.910156 2081.386719 2009.90625 2081.386719 C 2040.902344 2081.386719 2065.699219 2064.558594 2077.214844 2035.335938 L 2237.511719 1625.292969 L 2318.988281 1625.292969 L 2148.0625 2062.789062 C 2125.035156 2121.238281 2071.898438 2156.664062 2009.90625 2156.664062 C 1947.027344 2156.664062 1893.890625 2121.238281 1871.75 2062.789062 L 1700.828125 1625.292969 Z M 1782.304688 1625.292969 M 1368 1701.457031 L 1368 1625.292969 L 1735.53125 1625.292969 L 1735.53125 1701.457031 Z M 1443.277344 2081.386719 L 1735.53125 2081.386719 L 1735.53125 2156.664062 L 1368 2156.664062 L 1368 1853.78125 L 1735.53125 1853.78125 L 1735.53125 1929.058594 L 1443.277344 1929.058594 Z M 1443.277344 2081.386719 M 3201.28125 1689.847656 L 3201.28125 1619 L 3276.558594 1619 L 3276.558594 1689.847656 C 3276.558594 1776.640625 3347.40625 1847.488281 3434.195312 1847.488281 C 3520.988281 1847.488281 3591.835938 1776.640625 3591.835938 1689.847656 L 3591.835938 1619 L 3668 1619 L 3668 1689.847656 C 3668 1804.980469 3582.980469 1901.511719 3472.277344 1920.109375 L 3472.277344 2150.371094 L 3396.113281 2150.371094 L 3396.113281 1920.109375 C 3285.414062 1901.511719 3201.28125 1804.980469 3201.28125 1689.847656 Z M 3201.28125 1689.847656 M 2798.296875 2037.011719 L 2754.015625 2150.371094 L 2672.539062 2150.371094 L 2843.464844 1713.761719 C 2865.605469 1655.308594 2918.742188 1619 2981.621094 1619 C 3043.613281 1619 3096.75 1655.308594 3119.777344 1713.761719 L 3290.699219 2150.371094 L 3209.222656 2150.371094 L 3164.941406 2037.011719 Z M 2978.964844 1960.847656 L 3134.832031 1960.847656 L 3048.925781 1741.214844 C 3037.414062 1711.988281 3012.617188 1695.164062 2981.621094 1695.164062 C 2950.625 1695.164062 2924.941406 1711.988281 2914.3125 1741.214844 L 2827.523438 1960.847656 Z M 2978.964844 1960.847656 M 2552.5625 1998.929688 L 2304.054688 1998.929688 L 2252.125 2150.371094 L 2176.847656 2150.371094 L 2255.527344 1922.765625 L 2552.5625 1922.765625 C 2615.441406 1922.765625 2666.804688 1871.402344 2666.804688 1809.40625 C 2666.804688 1746.527344 2615.441406 1695.164062 2552.5625 1695.164062 L 2337.355469 1695.164062 L 2368.828125 1619 L 2552.5625 1619 C 2657.066406 1619 2742.96875 1704.90625 2742.96875 1809.40625 C 2742.96875 1882.027344 2700.460938 1946.679688 2639.351562 1977.675781 C 2613.667969 1990.960938 2583.558594 1998.929688 2552.5625 1998.929688 Z M 2552.5625 1998.929688"/></svg></div>
-      <div class="station"><strong>Lekki Point</strong><span>Charger 03</span><span class="sep"></span><span>60 kW DC</span><span class="sep"></span><span class="mono" id="clock">--:--</span></div>
+      <div class="station"><strong>Lekki Point</strong><span class="sep"></span><span>60 kW DC</span><span class="sep"></span><span class="mono" id="clock">--:--</span><div class="lang"><button class="lbtn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langCode">EN</span><svg class="lchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lmenu" id="langMenu" role="menu" hidden><button role="menuitemradio" aria-checked="true" data-lang="EN"><b>EN</b>English</button><button role="menuitemradio" aria-checked="false" data-lang="YO"><b>YO</b>Yorùbá</button><button role="menuitemradio" aria-checked="false" data-lang="HA"><b>HA</b>Hausa</button><button role="menuitemradio" aria-checked="false" data-lang="IG"><b>IG</b>Igbo</button><button role="menuitemradio" aria-checked="false" data-lang="PCM"><b>PCM</b>Pidgin</button></div></div></div>
     </header>
     <div class="idle" id="idle" role="alert"><span id="idleTxt">Still there? This screen will reset soon.</span><button class="btn primary" data-act="stay">Keep going</button></div>
     <section id="console">
@@ -1435,6 +1449,20 @@ setInterval(() => { const d = new Date(); $('#clock').textContent = d.toLocaleTi
 /* Stage bridge: the 3D module registers itself later */
 const Stage = { impl: null, q: [], call(fn, ...a) { if (this.impl) { try { this.impl[fn]?.(...a); } catch (e) { console.warn(e); } } } };
 window.__evpay = { Stage, snapshot, conns, scale };
+
+/* language selector: picks the language; screen copy is English-only in this prototype */
+(function () {
+  const btn = $('#langBtn'), menu = $('#langMenu');
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', e => { e.stopPropagation(); touch(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) fx(menu, { opacity: [0, 1], scale: [.94, 1], duration: 220 }); });
+  menu.addEventListener('click', e => {
+    const o = e.target.closest('[data-lang]'); if (!o) return; e.stopPropagation(); touch();
+    menu.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-checked', String(x === o)));
+    $('#langCode').textContent = o.dataset.lang; btn.setAttribute('aria-label', 'Language: ' + o.textContent.slice(o.dataset.lang.length));
+    close(); say('Language: ' + o.textContent.slice(o.dataset.lang.length));
+  });
+  document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.lang')) close(); });
+})();
 
 fit(); render(); requestAnimationFrame(tick); requestAnimationFrame(energyFrame);
 </script>
