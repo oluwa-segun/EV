@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .arm.a{left:30px;border-radius:14px 0 0 14px}.arm.b{left:1560px;border-radius:0 14px 14px 0}
 .arm::after{content:"";position:absolute;left:24px;right:24px;bottom:10px;height:4px;border-radius:2px;background:rgba(240,244,230,.75);box-shadow:0 0 12px rgba(240,244,230,.6)}
 .arm i{position:absolute;bottom:-34px;width:46px;height:46px;border-radius:0 0 16px 16px;background:linear-gradient(#24281e,#0e100b);left:50%;margin-left:-23px}
-.badge-logo{position:absolute;left:618px;top:272px;width:300px;color:var(--lime)}
+.badge-logo{position:absolute;left:578px;top:272px;width:300px;color:var(--lime)}
 .badge-logo svg{width:100%;height:auto;display:block}
 .bezel{position:absolute;left:280px;top:400px;width:1220px;height:2460px;border-radius:120px 120px 14px 14px;background:linear-gradient(180deg,#0c0d0a,#050604 60%,#090a07);box-shadow:inset 0 0 0 2px #3b412f,0 2px 0 rgba(255,255,255,.08)}
 .glass{position:absolute;left:280px;top:400px;width:1220px;height:2040px;border-radius:120px 120px 0 0;pointer-events:none;z-index:3;
@@ -94,8 +94,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .reader.on .leds i:nth-child(2){animation-delay:.15s}.reader.on .leds i:nth-child(3){animation-delay:.3s}.reader.on .leds i:nth-child(4){animation-delay:.45s}
 .reader.on{color:#f5f8ec}
 @keyframes led{50%{opacity:.35}}
-.hw-pz{position:absolute;left:952px;top:270px;height:74px;padding-left:34px;border-left:3px solid rgba(233,237,224,.22);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;font:400 19px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(233,237,224,.55)}
-.hw-pz img{height:38px;width:auto;display:block}
+.hw-pz{position:absolute;left:912px;top:270px;height:74px;padding-left:34px;border-left:3px solid rgba(233,237,224,.22);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;font:400 19px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(233,237,224,.55)}
+.hw-pz img{height:60px;width:auto;display:block}
 .estop{position:absolute;left:1517px;top:2500px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#f2c200 60%,#b48f00 61%,#d9ad00 100%);box-shadow:0 3px 4px rgba(0,0,0,.4)}
 .estop::after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff8a7a,#d7261a 45%,#8e130b);box-shadow:0 4px 6px rgba(0,0,0,.5)}
 .cables{position:absolute;left:0;top:0;width:1780px;height:2960px;pointer-events:none;overflow:visible;z-index:1}
@@ -763,7 +763,7 @@ body[data-view$="transfer"] #console .row2{margin-top:26px}
 <rect x="76" y="196" width="48" height="8" rx="4" fill="#D4FF00" opacity=".9"/>
 <g stroke="rgba(255,255,255,.06)" stroke-width="3"><path d="M74 220h52M74 234h52M74 248h52M74 262h52"/></g></svg></button>
     <div class="hw estop" title="Emergency stop"></div>
-    <div class="hw hw-pz"><span>Powered by</span><img src="img/payaza-light.svg" alt="Payaza"></div>
+    <div class="hw hw-pz"><img src="img/payaza-light.svg" alt="Payaza"></div>
     <div id="kiosk" class="inunit" role="application" aria-label="EVPay charger screen">
     <section id="stage" aria-hidden="true">
       <canvas id="gl"></canvas>
