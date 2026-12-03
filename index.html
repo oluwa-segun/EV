@@ -462,7 +462,9 @@ h1,.sheet h2,.price .big,.amount,.gauge .now,.gauge .to{font-family:var(--f-disp
 .receipt .r b,.receipt .tot b{font-weight:400}
 .receipt .tot{font-size:36px;font-weight:400;padding-top:24px}
 .receipt .tot span{color:var(--ink)}
-.receipt .tot.save b{font-weight:500;padding:6px 14px;border-radius:8px}
+.receipt .tot.save b{font-weight:500;padding:6px 14px;border-radius:8px;letter-spacing:.12em}
+.receipt .tot.save span{display:flex;flex-direction:column;gap:6px}
+.receipt .rc-hint{font-size:.62em;opacity:.6;font-weight:400;letter-spacing:0}
 .receipt .rf{font-size:26px}
 .receipt .rf b{font-size:30px;font-weight:500}
 /* neutral palette (Opeyemi): white screen, off-white surfaces, green only where it matters */
@@ -1184,7 +1186,7 @@ function vDone(c) {
       <div class="r"><span>Battery</span><b>${c.socStart}% → ${Math.floor(c.soc)}%</b></div>
       <div class="r"><span>Energy</span><b>${c.energy.toFixed(1)} kWh × ${naira(PRICE)}</b></div>
       <div class="r"><span>Remaining</span><b>${naira(Math.max(0, c.paid - c.used))}</b></div>
-      ${held ? `<div class="r tot save"><span>Saved on code ${c.code}</span><b>${naira(c.balance)}</b></div>` : `<div class="r tot"><span>Total</span><b>${naira(c.used)}</b></div>`}
+      ${held ? `<div class="r tot save"><span>Your resume code<small class="rc-hint">Enter it at the charger to continue this charge</small></span><b>${c.code}</b></div>` : `<div class="r tot"><span>Total</span><b>${naira(c.used)}</b></div>`}
       <div class="rf"><div class="qr">${qrSvg('https://evpay.example/r/' + c.id + c.code)}</div><span><b>${held ? 'Keep your code' : 'Your receipt'}</b>${held ? 'Scan to save this receipt and code ' + c.code + ' on your phone.' : 'Scan to keep a copy on your phone.'}</span><span class="pz">Payment by <img src="img/payaza.svg" alt="Payaza"></span></div>
     </div>
     ${fault ? '<div class="help" style="margin:0 0 18px">Need help? Call 0905 324 2414 and quote code ' + c.code + '</div>' : ''}
