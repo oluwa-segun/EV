@@ -1070,7 +1070,7 @@ function vHome() {
 function vTarget(c) {
   const t = targetOf(c), q = quoteFor(c, t), cardBusy = other(c.id).state === 'card';
   const shared = sharedKw(c) < MAXKW;
-  const back = Object.keys(holds).length ? `<button class="resume" data-act="resume" data-id="${c.id}" data-in><span class="ic">${I.bolt}</span><span><b>Already paid? Continue your charge</b>Enter your code or tap the card you paid with</span><span class="chev">${I.arrow}</span></button>` : '';
+  const back = Object.keys(holds).length ? `<button class="resume" data-act="resume" data-id="${c.id}" data-in><span class="ic">${I.bolt}</span><span><b>Already paid? Continue your charge</b>Enter the session code you saved</span><span class="chev">${I.arrow}</span></button>` : '';
   return `<div class="eyebrow"><span class="conn">${c.id}</span>Connected<span class="dotsep"></span>${c.car}</div>${back}
     <h1 data-in>How much charge?</h1>
     <div class="gauge" data-in><span class="now">${c.soc}<span class="pct">%</span></span><span class="arrow">→</span><span class="to">${t}<span class="pct">%</span></span>
@@ -1354,13 +1354,12 @@ function openStop(id) {
 }
 function openResume(id) {
   ui.sheet = id; ui.sheetMode = 'resume'; ui.codeEntry = '';
-  const anyCard = Object.values(holds).some(h => h.method === 'card');
-  $('#sheet').innerHTML = `<div class="sh-hd"><span class="conn live">${id}</span><div><h2>Continue your charge</h2><p class="sub">Your saved balance carries on from where it stopped.</p></div></div>
-    ${anyCard ? tapWay('on the reader below the screen') + '<div class="or"><span>or enter your session code</span></div>' : '<div class="or"><span>Enter the code from your screen, receipt or phone</span></div>'}
+  $('#sheet').innerHTML = `<div class="sh-hd"><span class="conn live">${id}</span><div><h2>Enter your session code</h2><p class="sub">The 4-digit code from when you paused. Your saved balance carries on from where it stopped.</p></div></div>
+    <div class="or"><span>Find it on your receipt or phone</span></div>
     <div class="codebox" id="codebox">${codeCells('')}</div>
     <div class="err-t" id="errt"></div>
     ${keypad()}
-    <div class="row2" style="grid-template-columns:1fr 1fr"><button class="btn secondary" data-act="sheetclose">New charge instead</button>${anyCard ? `<button class="btn secondary" data-act="cardresume" data-id="${id}">${I.card}<span>Card tapped</span></button>` : '<span></span>'}</div>`;
+    <div class="row2" style="grid-template-columns:1fr"><button class="btn secondary" data-act="sheetclose">New charge instead</button></div>`;
   $('#scrim').hidden = false; hw();
   fx('#sheet', { y: [500, 0], duration: 380 });
 }
@@ -1371,7 +1370,7 @@ function keyIn(k) {
   if (ui.codeEntry.length === 4) {
     if (ui.sheetMode === 'resume' && holds[ui.codeEntry]) { const id = ui.sheet, h = holds[ui.codeEntry]; closeSheet(); resume(id, h); }
     else if (ui.sheetMode !== 'resume' && ui.codeEntry === conns[ui.sheet].code) { const id = ui.sheet; closeSheet(); finish(id, 'stopped'); }
-    else { box.classList.remove('err'); void box.offsetWidth; box.classList.add('err'); $('#errt').textContent = "That code doesn't match. Check the code on the screen or your phone."; ui.codeEntry = ''; setTimeout(() => { box.innerHTML = codeCells(''); }, 400); }
+    else { box.classList.remove('err'); void box.offsetWidth; box.classList.add('err'); $('#errt').textContent = ui.sheetMode === 'resume' ? "That code doesn't match a paused charge. Check your receipt or phone." : "That code doesn't match. Check the code on the screen or your phone."; ui.codeEntry = ''; setTimeout(() => { box.innerHTML = codeCells(''); }, 400); }
   }
 }
 
@@ -1397,7 +1396,6 @@ $('#kiosk').addEventListener('click', e => {
   else if (act === 'cardstop') { closeSheet(); finish(id, 'stopped'); }
   else if (act === 'resume') openResume(id);
   else if (act === 'resumehere') { const c = conns[id], h = holds[c.code]; if (c.state !== 'done' || !h) return; c.state = 'plugged'; resume(id, h); }
-  else if (act === 'cardresume') { const h = Object.values(holds).find(x => x.method === 'card'); closeSheet(); if (h) resume(id, h); }
 });
 $('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') closeSheet(); });
 /* prototype controls jump straight to a step: whatever state the connector is in, walk it to the step first */
